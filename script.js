@@ -65,3 +65,27 @@ document.addEventListener('DOMContentLoaded', () => {
     botBubble.textContent = message;
   }
 });
+
+// Flow diagrams: tap a step, or play them in order
+document.querySelectorAll('[data-flow]').forEach((flow) => {
+  const steps = [...flow.querySelectorAll('.nodes button')];
+  const text = flow.querySelector('.note');
+  const play = flow.querySelector('.play');
+  let timer = null;
+  const show = (i) => {
+    steps.forEach((s, j) => s.setAttribute('aria-pressed', String(i === j)));
+    text.textContent = `Step ${i + 1} of ${steps.length}. ${steps[i].dataset.note}`;
+  };
+  const stop = () => { clearInterval(timer); timer = null; play.textContent = 'Play the flow'; };
+  steps.forEach((s, i) => s.addEventListener('click', () => { stop(); show(i); }));
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    let i = 0;
+    show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => { i += 1; if (i === steps.length) stop(); else show(i); }, 2400);
+  });
+});
+
+// Let the robot's speech bubble fade so it does not cover the page
+setTimeout(() => document.querySelector('.floating-bot')?.classList.add('quiet'), 4000);
