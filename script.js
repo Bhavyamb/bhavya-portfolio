@@ -11,9 +11,9 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(fa
 
 const theme = document.getElementById('themeToggle');
 const root = document.documentElement;
-const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; };
+const label = () => { theme.textContent = root.dataset.theme === 'light' ? 'Dark mode' : 'Light mode'; };
 theme.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
   try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
   label();
 });
