@@ -13,6 +13,7 @@
   <header class="top"><div class="bar">
     <a class="logo" href="index.html">Bhavya M B</a>
     <nav id="menu" aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="education.html">Education</a><a href="experience.html">Experience</a><a href="certifications.html" aria-current="page">Certifications</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
+    <button type="button" id="listenButton" class="pill" aria-pressed="false" title="Read this page aloud">Listen</button>
     <button type="button" id="themeToggle" class="pill">Dark mode</button>
     <button type="button" id="menuButton" class="pill" aria-expanded="false" aria-controls="menu">Menu</button>
   </div></header>
@@ -20,6 +21,12 @@
 <header class="phead"><div class="wrap"><h1>Certifications</h1><p>Continued learning in data, security, cloud and AI.</p></div></header><section class="sec"><div class="wrap cards three"><div class="card"><small class="issuer">Deloitte</small><h2 class="h3">Data Analytics Job Simulation</h2><p>Data analytics, business insights and visualisation.</p></div><div class="card"><small class="issuer">TCS</small><h2 class="h3">Cybersecurity Job Simulation</h2><p>Threat analysis, risk management and best practices.</p></div><div class="card"><small class="issuer">Siemens</small><h2 class="h3">Project Management Program</h2><p>Planning, execution and stakeholder communication.</p></div><div class="card"><small class="issuer">NPTEL</small><h2 class="h3">Cloud Computing and Fundamentals of AI</h2><p>Online certification courses.</p></div><div class="card"><small class="issuer">Infosys</small><h2 class="h3">AI Foundation and Primer</h2><p>Artificial intelligence certification.</p></div><div class="card"><small class="issuer">Internship</small><h2 class="h3">Cybersecurity and Ethical Hacking</h2><p>Practical security training.</p></div><div class="card"><small class="issuer">ICT Academy</small><h2 class="h3">AI Certification</h2><p>Artificial intelligence certification.</p></div></div></section>
   <nav class="pager" aria-label="Page navigation"><a href="experience.html"><small>Previous</small>Experience</a><a class="r" href="projects.html"><small>Next</small>Projects</a></nav>
   </main>
+  <div id="voiceBar" class="voicebar" role="region" aria-label="Reading controls" hidden>
+    <span>Reading aloud</span>
+    <button type="button" id="vPause" class="pill">Pause</button>
+    <button type="button" id="vStop" class="pill">Stop</button>
+    <label>Speed <select id="vRate"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label>
+  </div>
   <footer><div class="wrap">© 2026 Bhavya M B. Kochi and Bangalore.</div></footer>
   <script src="script.js?v=20261215c" defer></script>
 </body>

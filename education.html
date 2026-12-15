@@ -13,6 +13,7 @@
   <header class="top"><div class="bar">
     <a class="logo" href="index.html">Bhavya M B</a>
     <nav id="menu" aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="education.html" aria-current="page">Education</a><a href="experience.html">Experience</a><a href="certifications.html">Certifications</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
+    <button type="button" id="listenButton" class="pill" aria-pressed="false" title="Read this page aloud">Listen</button>
     <button type="button" id="themeToggle" class="pill">Dark mode</button>
     <button type="button" id="menuButton" class="pill" aria-expanded="false" aria-controls="menu">Menu</button>
   </div></header>
@@ -20,6 +21,12 @@
 <header class="phead"><div class="wrap"><h1>Education</h1><p>From school in Kalady to postgraduate study.</p></div></header><section class="sec"><div class="wrap"><ol class="timeline"><li><span class="when">In progress</span><div class="card"><h2 class="h3">M.Tech, Computer Science and Engineering</h2><p>Adi Shankara Institute of Engineering and Technology (KTU)</p></div></li><li><span class="when">2021 to 2025</span><div class="card"><h2 class="h3">B.Tech, Computer Science and Engineering</h2><p>Adi Shankara Institute of Engineering and Technology (KTU). CGPA 7.29/10. Data structures, DBMS, operating systems, computer networks and software engineering.</p></div></li><li><span class="when">2019 to 2021</span><div class="card"><h2 class="h3">Higher Secondary, Biology and Mathematics</h2><p>NSS BHSS Manickamangalam. 90%</p></div></li><li><span class="when">2019</span><div class="card"><h2 class="h3">SSLC</h2><p>Sree Sarada Vidyalaya, Kalady. 85%</p></div></li></ol></div></section>
   <nav class="pager" aria-label="Page navigation"><a href="skills.html"><small>Previous</small>Skills</a><a class="r" href="experience.html"><small>Next</small>Experience</a></nav>
   </main>
+  <div id="voiceBar" class="voicebar" role="region" aria-label="Reading controls" hidden>
+    <span>Reading aloud</span>
+    <button type="button" id="vPause" class="pill">Pause</button>
+    <button type="button" id="vStop" class="pill">Stop</button>
+    <label>Speed <select id="vRate"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label>
+  </div>
   <footer><div class="wrap">© 2026 Bhavya M B. Kochi and Bangalore.</div></footer>
   <script src="script.js?v=20261215c" defer></script>
 </body>

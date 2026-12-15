@@ -13,6 +13,7 @@
   <header class="top"><div class="bar">
     <a class="logo" href="index.html">Bhavya M B</a>
     <nav id="menu" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="education.html">Education</a><a href="experience.html">Experience</a><a href="certifications.html">Certifications</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
+    <button type="button" id="listenButton" class="pill" aria-pressed="false" title="Read this page aloud">Listen</button>
     <button type="button" id="themeToggle" class="pill">Dark mode</button>
     <button type="button" id="menuButton" class="pill" aria-expanded="false" aria-controls="menu">Menu</button>
   </div></header>
@@ -38,14 +39,20 @@
   <section class="sec alt"><div class="wrap">
     <h2>Selected projects</h2>
     <div class="cards three">
-      <a class="card link" href="projects.html"><h3>VisionAlert</h3><p>AI driver assistance with real-time voice alerts.</p><small>Python, YOLOv8, Streamlit</small></a>
-      <a class="card link" href="projects.html"><h3>Hospital booking system</h3><p>Appointment platform with authentication and token management.</p><small>Flask, PostgreSQL</small></a>
-      <a class="card link" href="projects.html"><h3>Student portal</h3><p>Role-based portal for activity points and document verification.</p><small>Flask, MongoDB, React</small></a>
+      <a class="card link" href="https://github.com/Bhavyamb/VisionAlert" target="_blank" rel="noreferrer"><h3>VisionAlert</h3><p>AI driver assistance with real-time voice alerts.</p><small>Python, YOLOv8, Streamlit. Open on GitHub</small></a>
+      <a class="card link" href="https://github.com/Bhavyamb/appointmentapi" target="_blank" rel="noreferrer"><h3>Hospital booking system</h3><p>Appointment platform with authentication and token management.</p><small>Flask, PostgreSQL. Open on GitHub</small></a>
+      <a class="card link" href="https://github.com/Bhavyamb?tab=repositories" target="_blank" rel="noreferrer"><h3>Student portal</h3><p>Role-based portal for activity points and document verification.</p><small>Flask, MongoDB, React. Open GitHub profile</small></a>
     </div>
   </div></section>
   <section class="sec"><div class="wrap cta"><div><h2>Let us work together</h2><p>Open to backend, software engineering and project coordination roles.</p></div><a class="btn" href="contact.html">Get in touch</a></div></section>
   
   </main>
+  <div id="voiceBar" class="voicebar" role="region" aria-label="Reading controls" hidden>
+    <span>Reading aloud</span>
+    <button type="button" id="vPause" class="pill">Pause</button>
+    <button type="button" id="vStop" class="pill">Stop</button>
+    <label>Speed <select id="vRate"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label>
+  </div>
   <footer><div class="wrap">© 2026 Bhavya M B. Kochi and Bangalore.</div></footer>
   <script src="script.js?v=20261215c" defer></script>
 </body>
