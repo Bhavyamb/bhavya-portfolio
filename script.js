@@ -94,13 +94,13 @@ copy?.addEventListener('click', async () => {
     [/\bNSS\b/g, 'N S S'], [/\bGDC\b/g, 'G D C'], [/\bCSI\b/g, 'C S I'], [/\bSDLC\b/g, 'S D L C'], [/\bTDD\b/g, 'T D D'],
     [/\bCV\b/g, 'C V'], [/\bAI\b/g, 'A I'], [/\bHTML\b/g, 'H T M L'], [/\bCSS\b/g, 'C S S'], [/\bJSON\b/g, 'Jason'], [/\bHTTP\b/g, 'H T T P'],
     [/\bREST\b/g, 'rest'], [/\bGitHub\b/g, 'Git Hub'], [/\bStreamlit\b/gi, 'Stream lit'], [/\bZoho\b/gi, 'Zo ho'],
-    [/\bClickHouse\b/g, 'Click House'],
+    [/\bClickHouse\b/g, 'Click House'], [/\bBhavya\b/g, 'Bhuv yaa'], [/\bEquicom\b/gi, 'Ek wi com'],
     [/\bNPTEL\b/g, 'N P T E L'], [/\bTCS\b/g, 'T C S'], [/\bICT\b/g, 'I C T'], [/\bBHSS\b/g, 'B H S S'],
     [/(\d+)\.(\d+)\s*\/\s*(\d+)/g, (m, x, y, z) => `${x} point ${y.split('').join(' ')} out of ${z}`],
     [/\+/g, ' plus '], [/&/g, ' and '], [/%/g, ' percent'], [/\//g, ' slash '], [/\b201\b/g, 'two oh one'], [/\b401\b/g, 'four oh one'], [/\b404\b/g, 'four oh four'], [/\b400\b/g, 'four hundred']
   ];
   // Respellings for non-Indian voices only; Indian English voices already say these correctly
-  const NAMES = [[/\bKochi\b/g, 'Ko chee'], [/\bKalady\b/g, 'Kaa la dee'], [/\bManickamangalam\b/g, 'Manikka mangalam'], [/\bBhavya\b/g, 'Bhaav ya']];
+  const NAMES = [[/\bKochi\b/g, 'Ko chee'], [/\bKalady\b/g, 'Kaa la dee'], [/\bManickamangalam\b/g, 'Manikka mangalam']];
   const say = (t) => (/^en-IN/i.test(voice?.lang.replace('_', '-') || '') ? SAY : SAY.concat(NAMES)).reduce((x, [re, to]) => x.replace(re, to), t).replace(/\s+/g, ' ').trim();
   const chunks = (t) => t.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [t];
 
