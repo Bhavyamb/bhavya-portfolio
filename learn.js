@@ -5,33 +5,31 @@
     flow: {
       h: 270, mh: 440,
       nodes: [
-        { id: 'client', t: 'Client', s: 'app or partner', x: 9, y: 24, mx: 28, my: 8 },
-        { id: 'api', t: 'REST API', s: 'front door', x: 31, y: 24, mx: 28, my: 28 },
-        { id: 'svc', t: 'Service', s: 'business rules', x: 54, y: 24, mx: 28, my: 50 },
-        { id: 'kafka', t: 'Kafka', s: 'message queue', x: 77, y: 24, mx: 28, my: 72 },
-        { id: 'auth', t: 'Auth check', s: 'who is asking?', x: 31, y: 78, mx: 74, my: 28 },
-        { id: 'db', t: 'Database', s: 'PostgreSQL', x: 54, y: 78, mx: 74, my: 50 },
-        { id: 'worker', t: 'Worker', s: 'sends email', x: 77, y: 78, mx: 74, my: 72 }
+        { id: 'client', t: 'Customer', s: 'asks for a report', x: 10, y: 24, mx: 28, my: 8 },
+        { id: 'api', t: 'REST API', s: 'front door', x: 36, y: 24, mx: 28, my: 30 },
+        { id: 'svc', t: 'Report service', s: 'calculates', x: 64, y: 24, mx: 28, my: 54 },
+        { id: 'ch', t: 'ClickHouse', s: 'report data', x: 36, y: 78, mx: 74, my: 30 },
+        { id: 'other', t: 'Other sources', s: 'more data', x: 64, y: 78, mx: 74, my: 54 },
+        { id: 'out', t: 'Report', s: 'final figures', x: 90, y: 51, mx: 50, my: 82 }
       ],
-      edges: [['client', 'api'], ['api', 'auth'], ['api', 'svc'], ['svc', 'db'], ['svc', 'kafka'], ['kafka', 'worker']],
+      edges: [['client', 'api'], ['api', 'svc'], ['svc', 'ch'], ['svc', 'other'], ['svc', 'out']],
       scenarios: {
-        ok: { label: 'Place an order', steps: [
-          { from: 'client', to: 'api', label: 'POST /orders', cap: 'The client sends an HTTP request. The REST API is the front door of the backend.' },
-          { from: 'api', to: 'auth', label: 'who is this?', cap: 'Before doing anything, the API checks the token to see who is calling.' },
-          { from: 'auth', to: 'api', label: 'valid', mark: { auth: ['ok', 'valid'] }, cap: 'The caller is who they say they are, so the request can continue.' },
-          { from: 'api', to: 'svc', label: 'checked order', cap: 'The service applies the business rules: is the order allowed, is the data complete?' },
-          { from: 'svc', to: 'db', label: 'save order', cap: 'The order is stored in the database, the single source of truth.' },
-          { from: 'db', to: 'svc', label: 'saved', mark: { db: ['ok', 'saved'] }, cap: 'The database confirms the order is safely stored.' },
-          { from: 'svc', to: 'kafka', label: 'order.created', cap: 'Slower follow-up work is published as a message. The user does not have to wait for it.' },
-          { from: 'svc', to: 'api', label: 'done', cap: 'The service tells the API it is finished.' },
-          { from: 'api', to: 'client', label: '201 Created', cap: 'The client gets a quick answer: 201 Created.' },
-          { from: 'kafka', to: 'worker', label: 'deliver', mark: { worker: ['ok', 'email sent'] }, cap: 'Meanwhile a separate worker reads the message and sends the confirmation, at its own pace.' }
+        ok: { label: 'Request a report', steps: [
+          { from: 'client', to: 'api', label: 'GET /reports', cap: 'A customer asks for a report. The request arrives at the REST API, the front door of the backend.' },
+          { from: 'api', to: 'svc', label: 'checked request', cap: 'The API checks the request and passes it to the reporting service.' },
+          { at: 'svc', label: 'plan', cap: 'The reporting service works out which data and which calculations this report needs.' },
+          { from: 'svc', to: 'ch', label: 'query', cap: 'It asks ClickHouse for the data. ClickHouse is built to read and add up very large amounts of data quickly.' },
+          { from: 'ch', to: 'svc', label: 'rows', mark: { ch: ['ok', 'data ready'] }, cap: 'ClickHouse returns the data that was asked for.' },
+          { from: 'svc', to: 'other', label: 'query', cap: 'Any other data the report needs is retrieved from the other sources.' },
+          { from: 'other', to: 'svc', label: 'rows', mark: { other: ['ok', 'data ready'] }, cap: 'The other data comes back.' },
+          { at: 'svc', label: 'calculate', cap: 'The service calculates the outputs the customer needs from the raw data: totals, rates, summaries.' },
+          { from: 'svc', to: 'out', label: 'build report', mark: { out: ['ok', 'ready'] }, cap: 'The results are put together into the finished report.' },
+          { from: 'out', to: 'client', label: '200 OK + report', cap: 'The report goes back to the customer. They get final figures, not raw data.' }
         ] },
-        bad: { label: 'Invalid token', steps: [
-          { from: 'client', to: 'api', label: 'POST /orders', cap: 'The same request arrives, but this time with an expired token.' },
-          { from: 'api', to: 'auth', label: 'who is this?', cap: 'The API asks the auth check to verify the token.' },
-          { from: 'auth', to: 'api', label: 'invalid', mark: { auth: ['bad', 'expired token'] }, cap: 'The token has expired, so the caller cannot be trusted.' },
-          { from: 'api', to: 'client', label: '401 Unauthorized', cap: 'The request is rejected at the door. Nothing reached the service or the database, which keeps them safe.' }
+        bad: { label: 'Invalid request', steps: [
+          { from: 'client', to: 'api', label: 'GET /reports?from=tomorrow', cap: 'A request arrives with a start date in the future.' },
+          { at: 'api', label: 'validate', mark: { api: ['bad', 'invalid'] }, cap: 'The API validates the request and sees the dates make no sense.' },
+          { from: 'api', to: 'client', label: '400 Bad Request', cap: 'The customer gets a clear 400 error. The databases were never queried, so no time is wasted.' }
         ] }
       }
     },
@@ -126,7 +124,7 @@
       h: 200, mh: 300, state0: 'Account A: 100   Account B: 50',
       nodes: [
         { id: 'svc', t: 'Service', s: 'moves money', x: 18, y: 50, mx: 50, my: 14 },
-        { id: 'db', t: 'PostgreSQL', s: 'transaction', x: 78, y: 50, mx: 50, my: 80 }
+        { id: 'db', t: 'Database', s: 'transaction', x: 78, y: 50, mx: 50, my: 80 }
       ],
       edges: [['svc', 'db']],
       scenarios: {
