@@ -58,17 +58,54 @@ copy?.addEventListener('click', async () => {
   const rate = document.getElementById('vRate');
   let items = [], index = 0, token = 0, active = false, paused = false, voice = null;
 
+  const sel = document.getElementById('vVoice');
+  const score = (v) => {
+    const n = v.name, l = v.lang.replace('_', '-');
+    let x = 0;
+    if (/natural|neural|online/i.test(n)) x += 6;
+    if (/google/i.test(n)) x += 4;
+    if (/premium|enhanced|siri/i.test(n)) x += 4;
+    if (/^en-IN/i.test(l)) x += 3; else if (/^en-GB/i.test(l)) x += 2; else if (/^en-US/i.test(l)) x += 1;
+    return x;
+  };
+  let saved = ''; try { saved = localStorage.getItem('voice') || ''; } catch (e) {}
   const pickVoice = () => {
-    const all = synth.getVoices();
-    voice = ['en-IN', 'en-GB', 'en-US', 'en'].map((l) => all.find((v) => v.lang.replace('_', '-').startsWith(l))).find(Boolean) || null;
+    const en = synth.getVoices().filter((v) => /^en/i.test(v.lang)).sort((x, y) => score(y) - score(x));
+    voice = en.find((v) => v.name === saved) || en[0] || null;
+    if (sel) {
+      sel.innerHTML = en.map((v) => `<option value="${v.name}">${v.name} (${v.lang})</option>`).join('');
+      if (voice) sel.value = voice.name;
+      sel.closest('label').hidden = en.length < 2;
+    }
   };
   pickVoice();
   synth.addEventListener?.('voiceschanged', pickVoice);
+  sel?.addEventListener('change', () => {
+    voice = synth.getVoices().find((v) => v.name === sel.value) || voice;
+    try { localStorage.setItem('voice', sel.value); } catch (e) {}
+    if (active && !paused) { token += 1; synth.cancel(); speak(); }
+  });
+
+  // Say tricky words the way a person would
+  const SAY = [
+    [/\bPostgreSQL\b/gi, 'Postgres Q L'], [/\bMySQL\b/gi, 'My S Q L'], [/\bMongoDB\b/gi, 'Mongo D B'], [/\bpgAdmin\b/gi, 'P G Admin'],
+    [/\bYOLOv(\d+)/gi, 'YOLO version $1'], [/\bSQL\b/g, 'S Q L'], [/\bAPIs\b/g, 'A P Is'], [/\bAPI\b/g, 'A P I'],
+    [/\bB\.Tech\b/g, 'B Tech'], [/\bM\.Tech\b/g, 'M Tech'], [/\bCGPA\b/g, 'C G P A'], [/\bKTU\b/g, 'K T U'], [/\bSSLC\b/g, 'S S L C'],
+    [/\bNSS\b/g, 'N S S'], [/\bGDC\b/g, 'G D C'], [/\bCSI\b/g, 'C S I'], [/\bSDLC\b/g, 'S D L C'], [/\bTDD\b/g, 'T D D'],
+    [/\bCV\b/g, 'C V'], [/\bAI\b/g, 'A I'], [/\bHTML\b/g, 'H T M L'], [/\bCSS\b/g, 'C S S'], [/\bJSON\b/g, 'Jason'], [/\bHTTP\b/g, 'H T T P'],
+    [/\bREST\b/g, 'rest'], [/\bGitHub\b/g, 'Git Hub'], [/\bStreamlit\b/gi, 'Stream lit'], [/\bZoho\b/gi, 'Zo ho'],
+    [/\bKochi\b/g, 'Ko chee'], [/\bKalady\b/g, 'Kaa la dee'], [/\bManickamangalam\b/g, 'Manikka mangalam'], [/\bBhavya\b/g, 'Bhaav ya'],
+    [/\bNPTEL\b/g, 'N P T E L'], [/\bTCS\b/g, 'T C S'], [/\bICT\b/g, 'I C T'], [/\bBHSS\b/g, 'B H S S'],
+    [/(\d+)\.(\d+)\s*\/\s*(\d+)/g, (m, x, y, z) => `${x} point ${y.split('').join(' ')} out of ${z}`],
+    [/\+/g, ' plus '], [/&/g, ' and '], [/%/g, ' percent'], [/\//g, ' slash '], [/\b201\b/g, 'two oh one'], [/\b401\b/g, 'four oh one'], [/\b404\b/g, 'four oh four'], [/\b400\b/g, 'four hundred']
+  ];
+  const say = (t) => SAY.reduce((x, [re, to]) => x.replace(re, to), t).replace(/\s+/g, ' ').trim();
+  const chunks = (t) => t.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [t];
 
   const collect = () => {
     const out = [];
-    document.querySelectorAll('main h1, main h2, main h3, main p, main li, main dd, main .tags, main .flow').forEach((el) => {
-      if (el.closest('.pager, .nodes, .note, svg, [hidden]')) return;
+    document.querySelectorAll('main h1, main h2, main h3, main p, main li, main dd, main .tags, main .flow, main .concept .what').forEach((el) => {
+      if (el.closest('.pager, .nodes, .note, .sim, svg, [hidden]')) return;
       if (el.closest('.flow') && !el.matches('.flow')) return;
       if (el.matches('li') && el.closest('.tags')) return;
       let text;
@@ -82,7 +119,7 @@ copy?.addEventListener('click', async () => {
       } else {
         text = el.textContent.trim().replace(/\s+/g, ' ');
       }
-      if (text) out.push({ el, text });
+      if (text) out.push({ el, text: el.dataset.say || text });
     });
     return out;
   };
@@ -98,12 +135,18 @@ copy?.addEventListener('click', async () => {
     const mine = ++token;
     const { el, text } = items[index];
     mark(el.matches('.flow') ? el : el);
-    const u = new SpeechSynthesisUtterance(text);
-    if (voice) { u.voice = voice; u.lang = voice.lang; }
-    u.rate = parseFloat(rate.value);
-    u.onend = () => { if (mine === token) { index += 1; speak(); } };
-    u.onerror = (e) => { if (mine === token && e.error !== 'canceled' && e.error !== 'interrupted') { index += 1; speak(); } };
-    synth.speak(u);
+    const parts = chunks(say(text));
+    const next = (k) => {
+      if (mine !== token) return;
+      if (k >= parts.length) { index += 1; speak(); return; }
+      const u = new SpeechSynthesisUtterance(parts[k].trim());
+      if (voice) { u.voice = voice; u.lang = voice.lang; }
+      u.rate = parseFloat(rate.value);
+      u.onend = () => next(k + 1);
+      u.onerror = (e) => { if (e.error !== 'canceled' && e.error !== 'interrupted') next(k + 1); };
+      synth.speak(u);
+    };
+    next(0);
   };
 
   const start = () => {
@@ -127,4 +170,12 @@ copy?.addEventListener('click', async () => {
   rate.addEventListener('change', () => { if (active && !paused) { token += 1; synth.cancel(); speak(); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && active) stop(); });
   window.addEventListener('pagehide', () => synth.cancel());
+})();
+
+// Scroll progress bar
+(() => {
+  const bar = document.querySelector('.trace');
+  if (!bar) return;
+  const f = () => { const h = document.documentElement; const m = h.scrollHeight - h.clientHeight; bar.style.transform = `scaleX(${m > 0 ? Math.min(1, h.scrollTop / m) : 0})`; };
+  addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f();
 })();
