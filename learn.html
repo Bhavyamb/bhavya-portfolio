@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn | Bhavya M B</title>
+  <meta name="description" content="Bhavya M B, backend developer in Kochi and Bangalore. REST APIs, Kafka, Python and Flask.">
+  <link rel="stylesheet" href="style.css?v=20261216a">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="trace" aria-hidden="true"></div>
+  <header class="top"><div class="bar">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">BM</span><span class="lt">Bhavya M B</span></a>
+    <nav id="menu" aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="education.html">Education</a><a href="experience.html">Experience</a><a href="certifications.html">Certifications</a><a href="projects.html">Projects</a><a href="learn.html" aria-current="page">Learn</a><a href="contact.html">Contact</a></nav>
+    <button type="button" id="listenButton" class="pill" aria-pressed="false" title="Read this page aloud">Listen</button>
+    <button type="button" id="themeToggle" class="pill">Dark mode</button>
+    <button type="button" id="menuButton" class="pill" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div></header>
+  <main id="main">
+<header class="phead"><div class="wrap"><h1>Backend, explained</h1><p>Plain-language walkthroughs of the backend work I do. Press a scenario and watch the request travel. These are simplified teaching examples, not any company's real system.</p></div></header><nav class="jump" aria-label="On this page"><div class="wrap"><a href="#overview">The big picture</a><a href="#rest">REST APIs</a><a href="#kafka">Kafka</a><a href="#database">Database</a><a href="#auth">Login and tokens</a><a href="#testing">Testing</a></div></nav><section class="concept" id="overview"><div class="wrap"><h2>The big picture</h2><p class="what">A backend is the part of an app users never see. It receives requests, checks who is asking, applies the rules, stores data and hands slower jobs to other services. Run both scenarios to see a request succeed and then get stopped at the door.</p>
+<div class="sim" data-sim="flow"></div>
+<div class="two2"><div><h3>Where I used it</h3><p>At Equicom I build and maintain REST APIs that connect internal and external systems, with Kafka passing messages between services.</p></div><div><h3>Why it helps</h3><p>Each part has one job, so a problem in one place stays small and is easy to find and fix.</p></div></div></div></section><section class="concept" id="rest"><div class="wrap"><h2>REST APIs</h2><p class="what">An API is a menu of addresses a program can call. The method says what to do (GET reads, POST creates) and the status code says how it went (200, 201, 400, 404).</p>
+<div class="sim" data-sim="rest"></div>
+<div class="two2"><div><h3>Where I used it</h3><p>REST APIs for internal and external integrations at Equicom, and the appointment API in my Appointment API project.</p></div><div><h3>Why it helps</h3><p>Clear methods and status codes mean other teams can connect to a service without guessing, and mistakes are easy to diagnose.</p></div></div></div></section><section class="concept" id="kafka"><div class="wrap"><h2>Kafka messaging</h2><p class="what">Kafka is a message queue. A service publishes an event and moves on, and other services read it when they are ready. Try the scenario where one service is down.</p>
+<div class="sim" data-sim="kafka"></div>
+<div class="two2"><div><h3>Where I used it</h3><p>Messaging between services at Equicom.</p></div><div><h3>Why it helps</h3><p>Services do not wait for each other. If one is down, its messages wait safely and nothing is lost.</p></div></div></div></section><section class="concept" id="database"><div class="wrap"><h2>Databases and transactions</h2><p class="what">A transaction groups several database changes so they all happen or none do. That keeps data correct when something fails midway.</p>
+<div class="sim" data-sim="tx"></div>
+<div class="two2"><div><h3>Where I used it</h3><p>PostgreSQL at Equicom, including query optimisation, and in the hospital system. MongoDB and MySQL in my earlier projects.</p></div><div><h3>Why it helps</h3><p>Data never ends up half updated, and well-tuned queries keep responses fast as data grows.</p></div></div></div></section><section class="concept" id="auth"><div class="wrap"><h2>Login and tokens</h2><p class="what">After login, the server gives the client a signed token with an expiry time. Each later request carries the token instead of the password.</p>
+<div class="sim" data-sim="auth"></div>
+<div class="two2"><div><h3>Where I used it</h3><p>Authentication and token management in the hospital system built with Flask, and role-based access in the student portal.</p></div><div><h3>Why it helps</h3><p>Passwords travel once, short-lived tokens limit the damage if one leaks, and roles make sure people only see their own data.</p></div></div></div></section><section class="concept" id="testing"><div class="wrap"><h2>Testing and TDD</h2><p class="what">Test-driven development means writing the test first, watching it fail, then writing the code that makes it pass. The tests stay behind as a safety net.</p>
+<div class="sim" data-sim="tdd"></div>
+<div class="two2"><div><h3>Where I used it</h3><p>Unit tests and TDD in daily work at Equicom, inside an Agile team.</p></div><div><h3>Why it helps</h3><p>Bugs are caught by a developer instead of a user, and code can be improved without fear of breaking it.</p></div></div></div></section><section class="sec"><div class="wrap"><div class="ctab"><div><h2>See it in real projects</h2><p>The projects page shows the path the data takes in each build.</p></div><a class="btn" href="projects.html">Projects</a></div></div></section>
+  <nav class="pager" aria-label="Page navigation"><a href="projects.html"><small>Previous</small>Projects</a><a class="r" href="contact.html"><small>Next</small>Contact</a></nav>
+  </main>
+  <div id="voiceBar" class="voicebar" role="region" aria-label="Reading controls" hidden>
+    <span>Reading aloud</span>
+    <button type="button" id="vPause" class="pill">Pause</button>
+    <button type="button" id="vStop" class="pill">Stop</button>
+    <label>Voice <select id="vVoice"></select></label>
+    <label>Speed <select id="vRate"><option value="0.8">Slow</option><option value="0.95" selected>Normal</option><option value="1.15">Fast</option></select></label>
+  </div>
+  <footer>
+    <nav class="flinks" aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
+    <div class="wrap fbar"><a class="logo" href="index.html"><span class="mark" aria-hidden="true">BM</span>Bhavya M B</a><span>© 2026 Kochi and Bangalore</span><span class="soc"><a href="https://www.linkedin.com/in/bhavyamb/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/Bhavyamb" target="_blank" rel="noreferrer">GitHub</a></span></div>
+  </footer>
+  <script src="script.js?v=20261216a" defer></script>
+  <script src="learn.js?v=20261216a" defer></script>
+</body>
+</html>
